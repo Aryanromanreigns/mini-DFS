@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>miniDFS Main Server Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1><i class="fas fa-server"></i> miniDFS Server Admin</h1>
+            <div class="server-status">
+                <span class="status-indicator online"></span>
+                <span>Main Admin (Server + Files)</span>
+            </div>
+        </header>
+
+        <div class="admin-content">
+
+            <!-- Server Overview -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-tachometer-alt"></i> Server Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3 id="uptime">Loading...</h3>
+                            <p>Uptime</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalOperations">0</h3>
+                            <p>Total Operations</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalFiles">0</h3>
+                            <p>Total Files</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Files Management -->
+            <div class="dashboard-section">
+                <h2><i class="fas fa-folder-open"></i> Files Management</h2>
+
+                <div class="section-controls">
+                    <button id="refreshFiles" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+
+                    <button id="clearFiles" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear All Files
+                    </button>
+                </div>
+
+                <div class="files-list" id="filesList">
+                    <div class="loading">Loading files...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Auto-refresh toggle -->
+        <div class="auto-refresh">
+            <label class="toggle-switch">
+                <input type="checkbox" id="autoRefresh" checked>
+                <span class="slider"></span>
+                Auto-refresh (5s)
+            </label>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

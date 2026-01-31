@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>miniDFS - Distributed File System{{ ' - ' + user_label if user_label else '' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-server"></i> miniDFS</h1>
+            {% if user_label %}
+            <div class="status-indicator" style="margin-top:10px;">
+                <span class="status-dot connected"></span>
+                <span>User: {{ user_label }}</span>
+            </div>
+            {% endif %}
+            <p>Distributed File System with Lock Management</p>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking connection...</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- File Operations Section -->
+            <div class="section">
+                <h2><i class="fas fa-file-alt"></i> File Operations</h2>
+                
+                <!-- File Selection -->
+                <div class="form-group">
+                    <label for="filename">Filename:</label>
+                    <input type="text" id="filename" placeholder="Enter filename (e.g., test.txt)" required>
+                </div>
+
+                <!-- Lock Management -->
+                <div class="lock-section">
+                    <h3><i class="fas fa-lock"></i> Lock Management</h3>
+                    <div class="button-group">
+                        <button id="acquireSharedLock" class="btn btn-primary">
+                            <i class="fas fa-share-alt"></i> Acquire Shared Lock
+                        </button>
+                        <button id="acquireExclusiveLock" class="btn btn-warning">
+                            <i class="fas fa-lock"></i> Acquire Exclusive Lock
+                        </button>
+                        <button id="releaseLock" class="btn btn-danger">
+                            <i class="fas fa-unlock"></i> Release Lock
+                        </button>
+                    </div>
+                    <div class="lock-status" id="lockStatus">
+                        <span>No lock information available</span>
+                    </div>
+                </div>
+
+                <!-- File Content Operations -->
+                <div class="file-operations">
+                    <h3><i class="fas fa-edit"></i> File Content</h3>
+                    
+                    <!-- Read Section -->
+                    <div class="operation-section">
+                        <h4>Read File</h4>
+                        <button id="readFile" class="btn btn-info">
+                            <i class="fas fa-eye"></i> Read File
+                        </button>
+                        <div class="file-content-display" id="fileContent">
+                            <p>No content loaded</p>
+                        </div>
+                    </div>
+
+                    <!-- Write Section -->
+                    <div class="operation-section">
+                        <h4>Write to File</h4>
+                        <textarea id="fileContentInput" placeholder="Enter content to write to the file..." rows="6"></textarea>
+                        <button id="writeFile" class="btn btn-success">
+                            <i class="fas fa-save"></i> Write File
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Section -->
+            <div class="section">
+                <h2><i class="fas fa-list"></i> Operation Log</h2>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry info">
+                        <span class="timestamp">[System]</span>
+                        <span class="message">Welcome to miniDFS Web Interface</span>
+                    </div>
+                </div>
+                <button id="clearLog" class="btn btn-secondary">
+                    <i class="fas fa-trash"></i> Clear Log
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="button-group">
+                <button id="testConnection" class="btn btn-outline">
+                    <i class="fas fa-wifi"></i> Test Connection
+                </button>
+                <button id="demoWorkflow" class="btn btn-outline">
+                    <i class="fas fa-play"></i> Demo Workflow
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

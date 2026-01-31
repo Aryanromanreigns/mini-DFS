@@ -1,0 +1,241 @@
+/* admin_locks.css – matches the Main Admin design */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.admin-header {
+    background: rgba(255,255,255,0.95);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    color: #1e293b;
+}
+
+.server-status {
+    background: rgba(56, 161, 105, 0.1);
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2f855a;
+    font-weight: 600;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    background: #38a169;
+    border-radius: 50%;
+}
+
+/* Grid */
+.admin-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+/* Sections (white cards like main admin) */
+.dashboard-section {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.dashboard-section h2 {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-warning {
+    background: #f97316;
+    color: white;
+}
+
+/* Lists */
+.locks-list,
+.clients-list {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.lock-item,
+.client-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.item-name {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.item-details {
+    font-size: 0.9rem;
+    color: #475569;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Badges */
+.item-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.badge-shared {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.badge-exclusive {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+/* Operations log */
+.operations-log {
+    background: #1a202c;
+    color: #e2e8f0;
+    border-radius: 10px;
+    max-height: 400px;
+    overflow: auto;
+    padding: 10px;
+    font-family: "Courier New", monospace;
+}
+
+.operation-entry {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.operation-timestamp { color:#9ca3af; min-width: 140px; }
+.operation-client { color:#60a5fa; min-width: 90px; }
+.operation-action { color:#86efac; font-weight:bold; min-width:90px; }
+.operation-file { color:#fde68a; flex: 1; }
+
+.status-ok {
+    background:#16a34a;
+    color:white;
+    padding:4px 6px;
+    border-radius:4px;
+}
+
+.status-error {
+    background:#dc2626;
+    color:white;
+    padding:4px 6px;
+    border-radius:4px;
+}
+
+/* Loading text */
+.loading {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+/* Toast */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+.toast {
+    padding: 12px 18px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    display:flex;
+    gap: 8px;
+    transform: translateX(400px);
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.loading-overlay.show { display:flex; }
+
+/* Scrollbars */
+.locks-list::-webkit-scrollbar,
+.clients-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.locks-list::-webkit-scrollbar-thumb,
+.clients-list::-webkit-scrollbar-thumb {
+    background:#cbd5e1;
+    border-radius:6px;
+}
